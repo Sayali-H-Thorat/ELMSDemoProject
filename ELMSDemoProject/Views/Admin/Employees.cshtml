@@ -1,0 +1,95 @@
+﻿@model List<Users>
+@{
+    ViewData["Title"] = "Employees";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center"><i class="bi bi-people-fill text-primary me-2"></i>Employee Management</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>@TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <table class="table table-hover table-striped align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Contact</th>
+                        <th>Password</th>
+                        <th>Department</th>
+                        <th style="width: 250px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        foreach (var emp in Model)
+                        {
+                            <tr>
+                                <td>@emp.UserName</td>
+                                <td>@emp.Email</td>
+                                <td>
+                                    @if (emp.RoleId == 1)
+                                    {
+                                        <span class="badge bg-danger">Admin</span>
+                                    }
+                                    else if (emp.RoleId == 2)
+                                    {
+                                        <span class="badge bg-info text-dark">Manager</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Employee</span>
+                                    }
+                                </td>
+                                <td>@emp.Contact</td>
+                                <td><span class="text-muted">@emp.Password</span></td>
+                                <td>@emp.Department?.DepartmentName</td>
+                                <td>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <a asp-action="EditEmployee" asp-route-id="@emp.UserId" class="btn btn-outline-warning btn-sm">
+                                            <i class="bi bi-pencil-square"></i> Edit
+                                        </a>
+                                        <a asp-action="DeleteEmployee" asp-route-id="@emp.UserId" class="btn btn-outline-danger btn-sm">
+                                            <i class="bi bi-trash3"></i> Delete
+                                        </a>
+                                        @if (emp.RoleId == 3)
+                                        {
+                                            <a asp-action="AssignManager" asp-route-id="@emp.UserId" class="btn btn-outline-info btn-sm">
+                                                <i class="bi bi-person-badge"></i> Make Manager
+                                            </a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted">No employees found.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

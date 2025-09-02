@@ -1,0 +1,97 @@
+﻿@model List<ELMSDemoProject.Models.LeaveRequest>
+
+@{
+    ViewData["Title"] = "Manager Leave Requests";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center"><i class="bi bi-person-workspace me-2 text-warning"></i>Manager Leave Requests</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>@TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Manager Name</th>
+                        <th>Leave Type</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th style="width: 200px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        foreach (var leave in Model)
+                        {
+                            <tr>
+                                <td>@leave.Users?.UserName</td>
+                                <td>@leave.LeaveType?.LeaveName</td>
+                                <td>@leave.FromDate.ToString("dd MMM yyyy")</td>
+                                <td>@leave.ToDate.ToString("dd MMM yyyy")</td>
+                                <td>@leave.Reason</td>
+                                <td>
+                                    @if (leave.Status == "Approved")
+                                    {
+                                        <span class="badge bg-success">Approved</span>
+                                    }
+                                    else if (leave.Status == "Rejected")
+                                    {
+                                        <span class="badge bg-danger">Rejected</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">Pending</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (leave.Status == "Pending")
+                                    {
+                                        <div class="d-flex gap-2">
+                                            <a asp-action="ApproveManagerLeave" asp-route-id="@leave.RequestId" class="btn btn-outline-success btn-sm">
+                                                <i class="bi bi-check2-circle"></i> Approve
+                                            </a>
+                                            <a asp-action="RejectManagerLeave" asp-route-id="@leave.RequestId" class="btn btn-outline-danger btn-sm">
+                                                <i class="bi bi-x-circle"></i> Reject
+                                            </a>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">No Action</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted">No leave requests found.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

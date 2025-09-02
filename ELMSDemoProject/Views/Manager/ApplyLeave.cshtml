@@ -1,0 +1,79 @@
+﻿@model ELMSDemoProject.Models.LeaveRequest
+
+@{
+    ViewData["Title"] = "Apply Leave";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Apply for Leave</h4>
+                </div>
+                <div class="card-body">
+
+                    <!-- Success and Error Messages -->
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            @TempData["ErrorMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    <!-- Apply Leave Form -->
+                    @using (Html.BeginForm("ApplyLeave", "Manager", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            @Html.LabelFor(model => model.LeaveId, "Leave Type", new { @class = "form-label" })
+                            @Html.DropDownListFor(model => model.LeaveId,
+                                new SelectList(ViewBag.LeaveType, "LeaveId", "LeaveName"),
+                                "Select Leave Type",
+                                new { @class = "form-select" })
+                            @Html.ValidationMessageFor(model => model.LeaveId, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(model => model.FromDate, new { @class = "form-label" })
+                            @Html.TextBoxFor(model => model.FromDate, new { @class = "form-control", type = "date" })
+                            @Html.ValidationMessageFor(model => model.FromDate, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(model => model.ToDate, new { @class = "form-label" })
+                            @Html.TextBoxFor(model => model.ToDate, new { @class = "form-control", type = "date" })
+                            @Html.ValidationMessageFor(model => model.ToDate, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(model => model.Reason, new { @class = "form-label" })
+                            @Html.TextAreaFor(model => model.Reason, new { @class = "form-control", rows = 3, placeholder = "Enter reason for leave..." })
+                            @Html.ValidationMessageFor(model => model.Reason, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-send-fill"></i> Submit Request
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

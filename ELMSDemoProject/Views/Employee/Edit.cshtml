@@ -1,0 +1,70 @@
+﻿@model ELMSDemoProject.Models.LeaveRequest
+
+@{
+    ViewData["Title"] = "Edit Leave";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card shadow border-0">
+        <div class="card-body">
+            <h2 class="mb-4 text-primary">Edit Leave Request</h2>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <form asp-action="Edit" method="post">
+                @Html.HiddenFor(m => m.RequestId)
+
+                <div class="mb-3">
+                    <label asp-for="LeaveId" class="form-label fw-semibold"></label>
+                    <select asp-for="LeaveId" class="form-select" asp-items="ViewBag.LeaveType">
+                        <option value="">-- Select Leave Type --</option>
+                    </select>
+                    <span asp-validation-for="LeaveId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="FromDate" class="form-label fw-semibold"></label>
+                    <input asp-for="FromDate" type="date" class="form-control" />
+                    <span asp-validation-for="FromDate" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ToDate" class="form-label fw-semibold"></label>
+                    <input asp-for="ToDate" type="date" class="form-control" />
+                    <span asp-validation-for="ToDate" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Reason" class="form-label fw-semibold"></label>
+                    <textarea asp-for="Reason" class="form-control" rows="3" placeholder="Update reason for leave"></textarea>
+                    <span asp-validation-for="Reason" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex gap-2 mt-3">
+                    <button type="submit" class="btn btn-success px-4">
+                        <i class="bi bi-pencil-square"></i> Update
+                    </button>
+                    <a asp-action="GetMyLeaves" class="btn btn-secondary px-4">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

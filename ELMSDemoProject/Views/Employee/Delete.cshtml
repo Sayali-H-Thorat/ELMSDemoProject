@@ -1,0 +1,55 @@
+﻿@model ELMSDemoProject.Models.LeaveRequest
+
+@{
+    ViewData["Title"] = "Delete Leave";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card shadow border-0">
+        <div class="card-body">
+            <h2 class="text-danger mb-4">Confirm Delete Leave Request</h2>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <dl class="row">
+                <dt class="col-sm-3 fw-semibold">Leave Type</dt>
+                <dd class="col-sm-9">@Model.LeaveType?.LeaveName</dd>
+
+                <dt class="col-sm-3 fw-semibold">From Date</dt>
+                <dd class="col-sm-9">@Model.FromDate.ToShortDateString()</dd>
+
+                <dt class="col-sm-3 fw-semibold">To Date</dt>
+                <dd class="col-sm-9">@Model.ToDate.ToShortDateString()</dd>
+
+                <dt class="col-sm-3 fw-semibold">Reason</dt>
+                <dd class="col-sm-9">@Model.Reason</dd>
+            </dl>
+
+            <form asp-action="Delete" method="post">
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.RequestId)
+
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-danger px-4">
+                        <i class="bi bi-trash-fill"></i> Delete
+                    </button>
+                    <a asp-action="GetMyLeaves" class="btn btn-secondary px-4">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

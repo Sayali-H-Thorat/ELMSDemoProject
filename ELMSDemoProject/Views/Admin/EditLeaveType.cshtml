@@ -1,0 +1,24 @@
+﻿@model LeaveType
+@{
+    ViewData["Title"] = "Create/Edit Leave Type";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="EditLeaveType" method="post">
+    <input type="hidden" asp-for="LeaveId" />
+
+    <div class="form-group">
+        <label>Leave Name</label>
+        <input asp-for="LeaveName" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary mt-2">Save</button>
+</form>
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
